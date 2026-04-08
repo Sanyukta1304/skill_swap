@@ -7,20 +7,19 @@ exports.register = async (req, res) => {
   try {
     const { name, email, password, college, mobile } = req.body;
 
-    // Validate required fields
+    
     if (!name || !email || !password || !college || !mobile) {
       return res.status(400).json({
         message: "All fields are required"
       });
     }
 
-    // Check if user exists
     const existingUser = await User.findOne({ email });
     if (existingUser) {
       return res.status(409).json({ message: "Email already registered" });
     }
 
-    // Hash password
+    
     const hashedPassword = await bcrypt.hash(password, 10);
 
     // Create user
